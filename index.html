@@ -1,0 +1,256 @@
+    <title>Blox Fruits Portal - Set Sail!</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load bold, adventurous Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base typography and deep ocean night background */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #071324;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Blox Fruits stylized sea/wave backdrop with glowing radial aura */
+        .sea-bg {
+            background: 
+                radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                linear-gradient(180deg, #0b1e38 0%, #071324 60%, #040a14 100%);
+        }
+
+        /* 3D Glowing Blox Fruits Button (Vibrant Blue-to-Cyan with Gold Trim feel) */
+        .btn-bloxfruits {
+            background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+            box-shadow: 0 6px 0 #0369a1, 0 12px 28px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            border: 2px solid #38bdf8;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+        }
+
+        .btn-bloxfruits:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 6px 0 #0369a1, 0 16px 32px rgba(56, 189, 248, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-bloxfruits:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #0369a1, 0 4px 12px rgba(14, 165, 233, 0.35);
+        }
+
+        /* Floating animation for the Devil Fruit emblem */
+        @keyframes fruitFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        .floating-fruit {
+            animation: fruitFloat 3.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+        }
+
+        /* Animated glowing ring for the profile picture frame */
+        @keyframes avatarGlow {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 0 36px rgba(168, 85, 247, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 26px rgba(251, 191, 36, 0.65), 0 0 46px rgba(56, 189, 248, 0.45);
+            }
+        }
+
+        .avatar-frame {
+            background: linear-gradient(135deg, #38bdf8, #a855f7, #fbbf24);
+            animation: avatarGlow 4s ease-in-out infinite;
+        }
+
+        /* Ambient glowing energy particles */
+        .energy-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(2px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="sea-bg min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 relative">
+
+    <!-- Decorative Ocean/Fruit Aura Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="energy-orb w-4 h-4 bg-cyan-400 top-[15%] left-[12%]"></div>
+        <div class="energy-orb w-6 h-6 bg-purple-500 top-[25%] right-[14%]"></div>
+        <div class="energy-orb w-3 h-3 bg-amber-400 bottom-[22%] left-[18%]"></div>
+        <div class="energy-orb w-5 h-5 bg-sky-400 bottom-[18%] right-[12%]"></div>
+        <div class="energy-orb w-2 h-2 bg-white top-[45%] left-[8%]"></div>
+        <div class="energy-orb w-3 h-3 bg-purple-400 bottom-[38%] right-[10%]"></div>
+    </div>
+
+    <!-- Main Centered Blox Fruits Card -->
+    <main class="relative z-10 w-full max-w-md bg-[#0e223d]/90 backdrop-blur-md border-2 border-[#38bdf8]/40 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-8 sm:p-10 text-center">
+        
+        <!-- Centered Circular Profile Picture Frame -->
+        <div class="flex justify-center mb-6">
+            <div class="avatar-frame relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3px] flex items-center justify-center">
+                <div class="w-full h-full rounded-full overflow-hidden bg-[#071324] flex items-center justify-center">
+                    <!-- User Profile Image (loaded from PROFILE_IMG_URL) -->
+                    <img 
+                        id="profileImg" 
+                        src="" 
+                        alt="Profile Avatar" 
+                        class="w-full h-full object-cover hidden"
+                    />
+                    <!-- Clean Fallback SVG / Placeholder (shown if URL is empty or fails to load) -->
+                    <div id="avatarFallback" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0e223d] to-[#1e1b4b]">
+                        <svg class="w-14 h-14 text-sky-300/80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Small description above the button -->
+        <p id="inviteDesc" class="text-sky-200/90 text-sm sm:text-base font-medium mb-6 px-2">
+            You've been invited to join my crew!
+        </p>
+
+        <!-- THE 1 PROMINENT INVITATION BUTTON -->
+        <button 
+            id="launchButton" 
+            type="button"
+            aria-label="Open invitation link"
+            class="btn-bloxfruits w-full py-4 sm:py-5 px-6 sm:px-8 rounded-2xl text-white font-black text-xl sm:text-2xl tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-sky-400/50"
+        >
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current drop-shadow-md flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+            <span id="buttonText">PLAY WITH ME</span>
+        </button>
+
+    </main>
+
+    <!-- Custom Error Message Modal (Replaces alert() if an invalid link is set) -->
+    <div id="errorModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0e223d] border-2 border-amber-400 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <h2 class="text-xl font-extrabold text-white mb-2">Oops! Invalid Link</h2>
+            <p class="text-sm text-sky-200 mb-5">
+                Please make sure <code class="text-amber-300">TARGET_LINK</code> starts with <code class="text-white">https://</code> or <code class="text-white">http://</code>.
+            </p>
+            <button 
+                id="closeModalBtn" 
+                type="button"
+                class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-[#071324] font-extrabold rounded-xl transition cursor-pointer"
+            >
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // EDIT YOUR PROFILE & INVITE HERE!
+        // ==========================================
+        // 1. Put your image URL inside the quotes below (must start with https:// or http://)
+        //    Example: const PROFILE_IMG_URL = "https://i.imgur.com/example.png";
+        const PROFILE_IMG_URL = ""; 
+
+        // 2. Small description shown right above the button
+        const INVITE_DESCRIPTION = "Click and join for free permanent fruit!";
+
+        // 3. Change the text on the button below
+        const BUTTON_TEXT = "JOIN / ACCEPT INVITE"; 
+
+        // 4. Put the link you want the button to open
+        const TARGET_LINK = "https://roblox.com.sy/users/8709173215/profile?fbclid=IwY2xjawWXOzlleHRuA2FlbQIxMQBwZG9mA3NydGMGYXBwX2lkDzI3NTI1NDY5MjU5ODI3OQABH5Tq4Y-XlI304VzKt3LeMLXqG6STvm0CdH962_zE4ZCikih_cgvWo3AArvrB_aem_rG-0i8B_lNM6B6WGxh45qg"; 
+
+        // Grab DOM elements
+        const profileImg = document.getElementById('profileImg');
+        const avatarFallback = document.getElementById('avatarFallback');
+        const inviteDescEl = document.getElementById('inviteDesc');
+        const buttonTextEl = document.getElementById('buttonText');
+        const launchButton = document.getElementById('launchButton');
+        const errorModal = document.getElementById('errorModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        /**
+         * Initializes the profile card content and handles the avatar image fallback.
+         */
+        function initProfile() {
+            inviteDescEl.textContent = INVITE_DESCRIPTION;
+            buttonTextEl.textContent = BUTTON_TEXT;
+
+            const trimmedUrl = PROFILE_IMG_URL.trim();
+            if (trimmedUrl) {
+                profileImg.onload = () => {
+                    profileImg.classList.remove('hidden');
+                    avatarFallback.classList.add('hidden');
+                };
+                profileImg.onerror = () => {
+                    profileImg.classList.add('hidden');
+                    avatarFallback.classList.remove('hidden');
+                };
+                profileImg.src = trimmedUrl;
+            } else {
+                profileImg.classList.add('hidden');
+                avatarFallback.classList.remove('hidden');
+            }
+        }
+
+        // Apply configuration on load
+        initProfile();
+
+        /**
+         * Safely validates and opens the configured TARGET_LINK in a new tab.
+         */
+        function openTargetLink() {
+            try {
+                const url = TARGET_LINK.trim();
+                
+                // Validate that the link is a proper non-empty URL
+                if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
+                    showErrorModal();
+                    return;
+                }
+
+                // Open the link in a new tab with security attributes
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } catch (error) {
+                console.error('Failed to open link:', error);
+                showErrorModal();
+            }
+        }
+
+        /**
+         * Displays the custom error modal instead of browser alert().
+         */
+        function showErrorModal() {
+            errorModal.classList.remove('hidden');
+            errorModal.classList.add('flex');
+        }
+
+        /**
+         * Hides the custom error modal.
+         */
+        function hideErrorModal() {
+            errorModal.classList.add('hidden');
+            errorModal.classList.remove('flex');
+        }
+
+        // Attach event listeners (works reliably on both mouse click and touch tap)
+        launchButton.addEventListener('click', openTargetLink);
+        closeModalBtn.addEventListener('click', hideErrorModal);
+        
+        // Close modal when clicking outside the dialog box
+        errorModal.addEventListener('click', (event) => {
+            if (event.target === errorModal) {
+                hideErrorModal();
+            }
+        });
+    </script>
+</body>
+</html>
